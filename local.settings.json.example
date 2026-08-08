@@ -1,0 +1,11 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "SQL_SERVER": "server-destilacion2.database.windows.net",
+    "SQL_DATABASE": "server-destilacion",
+    "SQL_USER": "admindestilacion",
+    "SQL_PASSWORD": "TU_CONTRASEÑA_AQUI"
+  }
+}
