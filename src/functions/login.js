@@ -19,7 +19,7 @@ app.http('login', {
 
       const result = await pool.request()
         .input('usuario', sql.NVarChar, usuario)
-        .query('SELECT id, nombre, usuario, contrasena FROM Usuarios WHERE usuario = @usuario');
+        .query('SELECT id, nombre, usuario, contrasena, ultimaRecetaId FROM Usuarios WHERE usuario = @usuario');
 
       if (result.recordset.length === 0) {
         return { status: 401, jsonBody: { error: 'Usuario o contraseña incorrectos' } };
@@ -34,7 +34,14 @@ app.http('login', {
 
       return {
         status: 200,
-        jsonBody: { user: { id: usuarioRow.id, nombre: usuarioRow.nombre, usuario: usuarioRow.usuario } },
+        jsonBody: {
+          user: {
+            id: usuarioRow.id,
+            nombre: usuarioRow.nombre,
+            usuario: usuarioRow.usuario,
+            ultimaRecetaId: usuarioRow.ultimaRecetaId,
+          },
+        },
       };
     } catch (err) {
       context.error(err);
